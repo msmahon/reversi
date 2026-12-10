@@ -1,23 +1,20 @@
-# Use the official Node.js image as the base image
-FROM node:18-alpine
+FROM node:20-alpine
 
-# Set the working directory in the container
+# Prisma needs openssl on Alpine
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
-# Copy package.json and package-lock.json to install dependencies
-COPY package*.json ./
+COPY package.json package-lock.json ./
+COPY prisma ./prisma
+RUN npm ci
 
-# Install dependencies
-RUN npm install
-RUN npm install -g nodemon
-
-# Copy the entire app source code into the working directory
 COPY . .
 
 RUN npx prisma generate
+RUN npm run build
 
-# Expose port 3000 (default for Next.js)
 EXPOSE 3000
 
-# Run Next.js in development mode
-CMD ["npm", "run", "dev"]
+# Apply any pending migrations to the database volume, then start the app
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]

@@ -11,7 +11,7 @@ import { gameData, token } from "../../types";
 import Board from "@/components/Board";
 import Tools from "@/components/Tools";
 import ScoreCard from "@/components/ScoreCard";
-import { WebSocketContext } from "@/contexts/WebSocketContext";
+import { GameEventsContext } from "@/contexts/GameEventsContext";
 
 type appProps = {
   uuid?: string;
@@ -23,7 +23,7 @@ export default function App({ uuid, onNewGame, children }: appProps) {
   const [, setErrors] = useState<string[]>([]);
   const [gameData, setGameData] = useState<gameData | null>(null);
 
-  const { shouldFetch, resetFetchTrigger } = useContext(WebSocketContext);
+  const { shouldFetch, resetFetchTrigger } = useContext(GameEventsContext);
 
   const board = useRef<token[][]>([]);
 

@@ -12,18 +12,15 @@ Back: NextJs (TypeScript), Prisma (SQLite)
 
 ## Install
 
-You will need to supply your own pusher credentials in the `.env` file. This is necessary for real time updates on the client.
-
-```
-# Pusher
-PUSHER_APP_ID=
-PUSHER_KEY=
-PUSHER_SECRET=
-PUSHER_CLUSTER=
-```
-
 `npm install`
+`npm run migrate`
 `npm run dev`
+
+Real time updates use Server-Sent Events from the Next.js server, so no extra services or credentials are needed.
+
+## Docker
+
+`docker compose up --build`
 
 ### Using the application
 
