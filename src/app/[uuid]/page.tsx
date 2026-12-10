@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import App from "@/components/App";
 import GameListLinks from "@/components/GameListLinks";
-import WebSocketProvider from "@/providers/WebSocketProvider";
+import GameEventsProvider from "@/providers/GameEventsProvider";
 
 export default function Home({ params }: { params: { uuid: string } }) {
   const { uuid } = params;
@@ -15,11 +15,11 @@ export default function Home({ params }: { params: { uuid: string } }) {
 
   return (
     <>
-      <WebSocketProvider uuid={uuid}>
+      <GameEventsProvider uuid={uuid}>
         <App uuid={uuid} onNewGame={handleNewGame}>
           <GameListLinks />
         </App>
-      </WebSocketProvider>
+      </GameEventsProvider>
     </>
   );
 }

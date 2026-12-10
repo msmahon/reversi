@@ -1,13 +1,14 @@
 services:
-  nextjs:
-    build:
-      context: .
+  app:
+    build: .
     ports:
       - "3000:3000"
-    volumes:
-      - .:/app # Mount the project directory into the container for live development
-      - /app/node_modules # Exclude node_modules to prevent conflicts
     environment:
-      - NODE_ENV=development
-    stdin_open: true
-    tty: true
+      NODE_ENV: development
+      # Absolute path so the database lives on the volume below
+      DATABASE_URL: file:/data/reversi.db
+    volumes:
+      - db:/data
+
+volumes:
+  db:

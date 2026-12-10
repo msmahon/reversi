@@ -1,5 +1,5 @@
 import { createContext } from "react";
-export const WebSocketContext = createContext(<
+export const GameEventsContext = createContext(<
   {
     uuid: string;
     shouldFetch: boolean;

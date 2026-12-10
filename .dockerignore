@@ -1,7 +1,8 @@
-Dockerfile
-.dockerignore
 node_modules
-npm-debug.log
-README.md
 .next
 .git
+.devcontainer
+.claude
+prisma/*.db
+prisma/*.db-journal
+npm-debug.log
